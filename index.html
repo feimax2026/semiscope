@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SemiScope | 半導体産業バリューチェーン・マップ</title>
+    <link rel="stylesheet" href="./assets/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">SemiScope V0.1</p>
+        <h1 data-i18n="appTitle">半導体産業バリューチェーン・マップ</h1>
+      </div>
+      <nav aria-label="Primary navigation" data-i18n-aria="primaryNav">
+        <a href="#map" data-i18n="navMap">産業マップ</a>
+        <a href="#japan-focus" data-i18n="navJapan">日本フォーカス</a>
+        <a href="#bottlenecks" data-i18n="navBottlenecks">ボトルネック</a>
+        <a href="#companies" data-i18n="navCompanies">企業カード</a>
+        <a href="#theses" data-i18n="navTheses">仮説</a>
+      </nav>
+      <div class="language-switch" role="group" aria-label="Language selector" data-i18n-aria="languageSelector">
+        <button type="button" data-lang="ja" aria-pressed="true">日本語</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+        <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="map" class="map-hero">
+        <div class="map-heading">
+          <div>
+            <p class="eyebrow">SemiScope V0.1</p>
+            <h2 data-i18n="heroTitle">半導体産業チェーン・マップ</h2>
+            <p data-i18n="heroSubtitle">
+              上流の技術基盤、中核となる半導体バリューチェーン、下流の需要産業を一枚のマップで可視化します。
+            </p>
+          </div>
+          <div class="map-legend" aria-label="Industry chain legend" data-i18n-aria="mapLegend">
+            <span><i class="legend-dot upstream"></i><b data-i18n="legendUpstream">上流</b></span>
+            <span><i class="legend-dot core"></i><b data-i18n="legendCore">中核チェーン</b></span>
+            <span><i class="legend-dot downstream"></i><b data-i18n="legendDownstream">下流・需要側</b></span>
+            <span><i class="legend-ring"></i><b data-i18n="legendJapan">日本企業</b></span>
+          </div>
+        </div>
+        <div class="bubble-map-shell">
+          <svg id="industry-map" class="industry-map" viewBox="0 0 1200 650" role="img" aria-labelledby="map-title map-desc">
+            <title id="map-title">Semiconductor industry chain map</title>
+            <desc id="map-desc">Bubble map showing influential semiconductor companies across upstream, core chain, and downstream demand.</desc>
+          </svg>
+          <div id="map-tooltip" class="map-tooltip" role="status" hidden></div>
+        </div>
+        <div class="map-summary" aria-label="Project summary">
+          <span><strong id="map-node-count">0</strong> <b data-i18n="summaryMapNodes">表示企業</b></span>
+          <span><strong id="segment-count">8</strong> <b data-i18n="summarySegments">産業セグメント</b></span>
+          <span><strong id="company-count">16</strong> <b data-i18n="summaryCompanyCards">戦略カード</b></span>
+          <span><strong id="thesis-count">5</strong> <b data-i18n="summaryTheses">追跡中の仮説</b></span>
+        </div>
+      </section>
+
+      <section id="japan-focus" class="section japan-focus-section">
+        <div class="section-heading wide-heading">
+          <p class="eyebrow" data-i18n="japanEyebrow">Japan Focus</p>
+          <h2 data-i18n="japanTitle">日本半導体産業の重点企業</h2>
+          <p data-i18n="japanIntro">
+            日本語求職向けに、装置・材料・メモリ・センサー・車載・先端ロジックの観点から、主要企業の役割と戦略的位置づけを整理します。
+          </p>
+        </div>
+        <div class="japan-focus-grid" id="japan-focus-grid"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <p class="eyebrow" data-i18n="segmentEyebrow">Segment Analysis</p>
+          <h2 data-i18n="segmentTitle">各セグメントがどこで価値を握るか</h2>
+        </div>
+        <div class="chain-grid" id="segment-grid"></div>
+      </section>
+
+      <section id="bottlenecks" class="section split">
+        <div class="section-heading sticky-heading">
+          <p class="eyebrow" data-i18n="bottleneckEyebrow">Bottleneck Map</p>
+          <h2 data-i18n="bottleneckTitle">成長を制約するもの</h2>
+          <p data-i18n="bottleneckIntro">
+            強い産業ツールは、存在する企業を並べるだけでなく、何が希少で、誰が影響を受け、どのシグナルで見方が変わるかを示します。
+          </p>
+        </div>
+        <div class="list-stack" id="bottleneck-list"></div>
+      </section>
+
+      <section id="companies" class="section">
+        <div class="section-heading">
+          <p class="eyebrow" data-i18n="companyEyebrow">Company Strategy Cards</p>
+          <h2 data-i18n="companyTitle">会社概要ではなく、戦略的位置づけを見る</h2>
+        </div>
+        <div class="toolbar" aria-label="Company filters">
+          <label>
+            <span data-i18n="filterSegment">セグメント</span>
+            <select id="segment-filter">
+              <option value="all">すべて</option>
+            </select>
+          </label>
+          <label>
+            <span data-i18n="filterSearch">検索</span>
+            <input id="company-search" type="search" placeholder="企業、国、コントロールポイント..." data-i18n-placeholder="searchPlaceholder" />
+          </label>
+        </div>
+        <div class="company-grid" id="company-grid"></div>
+      </section>
+
+      <section id="theses" class="section split">
+        <div class="section-heading sticky-heading">
+          <p class="eyebrow" data-i18n="thesisEyebrow">Thesis Tracker</p>
+          <h2 data-i18n="thesisTitle">自分の仮説を見える形にする</h2>
+          <p data-i18n="thesisIntro">
+            ここにあるのは作業仮説です。何が起きれば見方を変えるのかも明記し、断定ではなく思考過程を示します。
+          </p>
+        </div>
+        <div class="list-stack" id="thesis-list"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <p class="eyebrow" data-i18n="signalEyebrow">Signals</p>
+          <h2 data-i18n="signalTitle">週次インテリジェンスの種</h2>
+        </div>
+        <div class="signal-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="tableDate">日付</th>
+                <th data-i18n="tableSignal">シグナル</th>
+                <th data-i18n="tableType">分類</th>
+                <th data-i18n="tableMyTake">見方</th>
+              </tr>
+            </thead>
+            <tbody id="signal-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section method-band">
+        <div class="section-heading">
+          <p class="eyebrow" data-i18n="aboutEyebrow">About / Method</p>
+          <h2 data-i18n="aboutTitle">このサイトの使い方</h2>
+          <p data-i18n="aboutIntro">
+            SemiScopeは、日本で半導体業界への転職を目指すために、産業構造・主要企業・ボトルネック・自分の仮説を整理するリサーチツールです。
+          </p>
+        </div>
+        <div class="method-grid">
+          <article class="info-card">
+            <h3 data-i18n="aboutMapTitle">まず全体像を見る</h3>
+            <p class="body-copy" data-i18n="aboutMapBody">産業マップでは、上流の技術基盤、中核チェーン、下流需要を一枚で把握します。</p>
+          </article>
+          <article class="info-card">
+            <h3 data-i18n="aboutCompanyTitle">企業を戦略的位置で読む</h3>
+            <p class="body-copy" data-i18n="aboutCompanyBody">会社概要ではなく、どのコントロールポイントを持つか、誰に依存し、誰から需要を受けるかを中心に整理します。</p>
+          </article>
+          <article class="info-card">
+            <h3 data-i18n="aboutThesisTitle">仮説を更新する</h3>
+            <p class="body-copy" data-i18n="aboutThesisBody">ニュースを蓄積するだけでなく、何が起きれば見方を変えるかを残し、業界理解を継続的に更新します。</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span id="last-updated"></span>
+      <span data-i18n="footerNote">日本語求職を主軸にした、更新型の半導体産業リサーチプロジェクト。</span>
+    </footer>
+
+    <script src="./assets/data.js?v=20260604-japan"></script>
+    <script src="./assets/app.js?v=20260604-about"></script>
+  </body>
+</html>
